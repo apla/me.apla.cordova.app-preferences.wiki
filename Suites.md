@@ -1,10 +1,9 @@
-Suites
-=====
-
 Suites is supported for iOS/macOS platforms and Android platform
 
 iOS/macOS
 ---
+
+Documentation: [iOS](https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSUserDefaults_Class/index.html#//apple_ref/occ/instm/NSUserDefaults/initWithSuiteName:)/[macOS](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/NSUserDefaults_Class/index.html#//apple_ref/occ/instm/NSUserDefaults/initWithSuiteName:)
 
 This [SO link](http://stackoverflow.com/questions/24118918/sharing-data-between-an-ios-8-share-extension-and-main-app) contains detailed information how to setup iOS/macOS suite. Here is copy for your convenience:
 
@@ -65,3 +64,27 @@ NSLog(@"%@",value);
 Android
 ---
 
+Android platform has two different API calls to acquire preferences object.
+
+* Default preference:
+
+```java
+SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+```
+
+* Named preference:
+
+```java
+public static final String PREF_FILE_NAME = "PrefFile";
+SharedPreferences preferences = getSharedPreferences(PREF_FILE_NAME, MODE_PRIVATE);
+```
+
+When you're asking for suite from app preferences plugin, you'll get a named shared preference.
+
+Example:
+
+```javascript
+var appPrefs = plugins.appPreferences;
+var suitePrefs = appPrefs.suite("group.com.yourgroup");
+suitePrefs.store ("alarmTime", "It worked!").then (…)
+```
